@@ -78,20 +78,20 @@
         </div>
 
         <!-- Form -->
-        <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! We will contact you soon.');">
+        <form class="contact-form" id="contact-form">
           <div class="form-group">
             <label for="name">Full Name</label>
-            <input type="text" id="name" placeholder="Your name" required />
+            <input type="text" id="name" name="name" placeholder="Your name" required />
           </div>
 
           <div class="form-group">
             <label for="email">Email Address</label>
-            <input type="email" id="email" placeholder="you@example.com" required />
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
           </div>
 
           <div class="form-group">
             <label for="message">Message</label>
-            <textarea id="message" placeholder="Tell us what you need..." required></textarea>
+            <textarea id="message" name="message" placeholder="Tell us what you need..." required></textarea>
           </div>
 
           <button type="submit" class="btn btn-primary">Send Message</button>
@@ -107,11 +107,13 @@
     </div>
   </footer>
 
+  <script>
+    document.getElementById("contact-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      alert("Thank you! We will contact you soon.");
+      this.reset();
+    });
+  </script>
+
 </body>
 </html>
-`
-### Design Highlights for a Calming Beauty Clinic
-
-The page uses a soft purple and white palette to create a clean, welcoming atmosphere that feels both professional and soothing.
-
-- Color psychology: Deep purple (#4c1d95) anchors the brand with a sense of luxury, while lighter lilac tones and white keep the layout airy and fresh.
